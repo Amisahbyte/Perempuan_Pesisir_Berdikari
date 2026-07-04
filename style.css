@@ -1,0 +1,1100 @@
+/* =========================
+   Reset ringan + variable
+   ========================= */
+:root {
+  --bg: #E0F7FA;           
+  --surface: #4A5568;       
+  --text: #0B192C;        
+  --muted:  #334E68;        
+  --primary: #FF80AB;      
+  --primary-2: #FF4081;    
+  --border: rgba(255, 128, 171, 0.25); 
+}
+
+
+* {
+  box-sizing: border-box; 
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  height: 100%;
+  text-align: justify;
+}
+
+/* Supaya konten tidak tertutup header sticky saat lompat ke anchor */
+section[id],
+main[id] {
+  scroll-margin-top: 84px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body {
+  margin: 0; 
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg); 
+  color: var(--text);
+  line-height: 1.6;
+}
+
+
+.container {
+  width: 92%;               
+  max-width: 980px;         
+  margin: 0 auto;
+}
+
+/* =========================
+   Header + Nav (Flexbox)
+   ========================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  background: rgba(72, 120, 218, 0.72);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(50, 90, 170, 0.92);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.header-inner {
+  display: flex; 
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  position: relative;
+}
+
+/* Hamburger menu (mobile) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  border-radius: 3px;
+  background: yellow;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.brand {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.brand-mark {
+  display: inline-grid; 
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: yellow;
+  font-weight: 800;
+}
+
+.brand-text {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: yellow;
+  font-size: 18px;
+}
+
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex; 
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: yellow;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active-link {
+  color: #FFFFFF; 
+  background: #4A5568;
+}
+
+.nav-ai-btn {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #0b1220 !important;
+  font-weight: 700 !important;
+}
+
+.nav-ai-btn:hover {
+  color: #0b1220 !important;
+  filter: brightness(1.08);
+}
+
+/* =========================
+   Hero
+   ========================= */
+.hero {
+  padding: 44px 0 18px;
+}
+
+.hero-inner {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.hero-copy {
+  flex: 1;
+}
+
+.hero-media {
+  flex: 1;
+}
+
+.hero h1 {
+  line-height: 1.15;
+  margin: 0 0 12px;
+  font-size: clamp(28px, 3.2vw, 44px); /* Units - "vw" */  
+  text-align: left;
+  color: var(--primary-2);
+}
+
+h3 {
+  font-size: 25px;
+  text-align: center;
+}
+
+.lead {
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.hero-media img {
+  width: 100%;
+  max-width: 100%; 
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+/* =========================
+   Buttons (display + hover)
+   ========================= */
+.btn {
+  display: inline-block; 
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 650;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #0b1220;
+  border-color: transparent;
+}
+
+.btn-ghost {
+  background: #334E68;
+  color: #FFFFFF;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.small-note {
+  color: rgba(233, 238, 248, 0.7);
+  font-size: 14px;
+}
+
+/* =========================
+   Sections + Cards
+   ========================= */
+.section {
+  padding: 34px 0;
+}
+
+.section-alt {
+  background: rgba(255, 255, 255, 0.03);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+  margin: 0 0 6px;
+  font-size: 40px;
+  text-align: center;
+}
+
+/* Pseudo element */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4A5568, var(--primary-2));
+}
+
+.section-subtitle {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  width: 100%;
+}
+.card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.card p {
+  color: balck;
+  text-align: justify;  
+}
+
+.card ul {
+  margin: 0;
+  padding-left: 18px;
+  text-align: left;
+  color: black;
+}
+
+
+/* =========================
+   Tombol Baca Selanjutnya
+   ========================= */
+
+.card {
+  text-align: center; 
+}
+
+.btn-baca {
+  display: inline-block;
+  padding: 8px 18px;
+  background-color: var(--primary-2);
+  color: #ffffff;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 8px auto; /* auto di kiri-kanan = bikin tengah */
+  transition: background 0.2s ease;
+  text-align: center;
+}
+
+.btn-baca:hover {
+  background-color: #d6285e;
+}
+
+/* Teks yang disembunyikan */
+.card-text {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.4s ease; 
+  color: #333333;
+  line-height: 1.6;
+}
+
+/* Kelas untuk menampilkan teks */
+.card-text.show {
+  max-height: 1000px; 
+  opacity: 1;
+  margin-top: 12px;
+}
+
+.card-text ul {
+  padding-left: 22px;
+  margin: 10px 0;
+}
+
+.card-text li {
+  margin: 6px 0;
+}
+
+
+
+/* =========================
+   Product
+   ========================= */
+/* Styling khusus untuk isi kartu produk */
+.cards-produk {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  width: 100%;
+}
+
+.kartu-produk {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column; 
+  justify-content: space-between; 
+}
+
+.kartu-produk img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.kartu-produk h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+.kartu-produk p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.keunggulan {
+  list-style: none; 
+  padding: 0;
+  margin: 0 0 20px 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.keunggulan li {
+  margin-bottom: 6px;
+}
+
+/* Tombol Pesan Produk */
+.tombol-pesan {
+  display: block;
+  text-align: center;
+  background: var(--primary-2);
+  color: #FFFFFF;
+  padding: 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.tombol-pesan:hover {
+  background: var(--primary);
+}
+
+/* =========================
+   Table
+   ========================= */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  background: #fff;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.schedule-table th {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.schedule-table td {
+  color: var(--muted);
+}
+
+/* Jadwal kerja Sampingan */
+.poin-kerja {
+  list-style: none;
+  padding-left: 0;
+}
+
+.poin-kerja li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin: 0.8rem 0;
+}
+
+.poin-kerja strong {
+  min-width: 160px; /* lebar tetap buat judul */
+  display: inline-block;
+}
+/* =========================
+   Form
+   ========================= */
+.signup-form {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field label {
+  display: block; 
+  margin-bottom: 6px;
+  color: var(--text);
+  font-weight: 650;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(11, 18, 32, 0.5);
+  color: var(--text);
+  outline: none;
+}
+
+/* Pseudo class: focus */
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: rgba(124, 92, 255, 0.8);
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.15);
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.form-note {
+  margin: 0;
+  color: #4A5568;
+  font-size: 14px;
+}
+
+/* Validasi & feedback form (JS) */
+.field-error {
+  display: block;
+  min-height: 16px;
+  margin-top: 4px;
+  color: #d90429;
+  font-size: 12px;
+}
+
+.field.field-invalid input,
+.field.field-invalid select {
+  border-color: #d90429;
+  box-shadow: 0 0 0 3px rgba(217, 4, 41, 0.12);
+}
+
+.form-success {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(46, 196, 113, 0.15);
+  border: 1px solid rgba(46, 196, 113, 0.4);
+  color: #1a7a44;
+  font-weight: 600;
+}
+
+
+/* =========================
+   Contact
+   ========================= */
+.kontak-kisi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.blok-kontak {
+  background: #fff;
+  padding: 1.3rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+}
+
+.blok-kontak h3 {
+  color: #239b9e;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.blok-kontak p,
+.blok-kontak a {
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.blok-kontak a {
+  text-decoration: none;
+  font-weight: 500;
+  color: #0a4c6a;
+}
+
+.blok-kontak a:hover {
+  text-decoration: underline;
+}
+
+.keterangan-kecil {
+  font-size: 0.88rem;
+  color: #555;
+  margin-top: 0.3rem;
+}
+
+
+/* =========================
+   Peta
+   ========================= */
+.blok-kontak.peta {
+ margin: 1rem auto;  
+}
+
+.blok-kontak.peta iframe {
+  width: 100%;        
+  height: 300px;      
+  border-radius: 8px;
+}
+
+
+/* =========================
+   Footer
+   ========================= */
+footer {
+  background-color: #0a4c6a; 
+  color: #ffffff;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  margin-top: 2.5rem;
+  border-radius: 8px 8px 0 0;
+  line-height: 1.6;
+
+  /* Efek halus saat muncul */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: munculFooter 0.8s ease-out forwards;
+}
+
+/* Animasi muncul */
+@keyframes munculFooter {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+footer p {
+  margin: 0.4rem 0;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: #85d4a4; 
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+
+
+/* =========================
+   Reveal saat scroll (JS + IntersectionObserver)
+   ========================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Efek hover interaktif tambahan pada kartu */
+.card,
+.kartu-produk {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover,
+.kartu-produk:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================
+   Tombol kembali ke atas
+   ========================= */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 92px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary-2);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 40;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--primary);
+}
+
+.back-to-top[hidden] {
+  display: none;
+}
+
+/* =========================
+   Widget Tanya AI
+   ========================= */
+.ai-chat-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  font-family: inherit;
+}
+
+.ai-chat-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #0b1220;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 64, 129, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.ai-chat-toggle:hover {
+  transform: translateY(-2px);
+}
+
+.ai-chat-icon {
+  font-size: 18px;
+}
+
+.ai-chat-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 84px;
+  width: min(360px, calc(100vw - 40px));
+  max-height: min(520px, calc(100vh - 120px));
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* PENTING: aturan [hidden] ini harus lebih spesifik daripada
+   ".ai-chat-panel { display: flex }" di atas, supaya saat
+   JavaScript menyetel elemen.hidden = true, panel benar-benar
+   disembunyikan (bukan cuma atributnya berubah tapi tampilan
+   tetap terlihat). Tanpa baris ini, tombol close (×) terlihat
+   diklik tapi jendela chat tidak pernah benar-benar tertutup. */
+.ai-chat-panel[hidden] {
+  display: none;
+}
+
+.ai-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #0b1220;
+}
+
+.ai-chat-header strong {
+  display: block;
+  font-size: 15px;
+}
+
+.ai-chat-header p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: rgba(11, 18, 32, 0.75);
+}
+
+.ai-chat-close {
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ai-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #F7FAFC;
+}
+
+.ai-msg {
+  max-width: 85%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.ai-msg-bot {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+
+.ai-msg-user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #0b1220;
+  border-bottom-right-radius: 4px;
+}
+
+.ai-msg-typing {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-style: italic;
+}
+
+.ai-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.ai-chat-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  outline: none;
+  font-size: 14px;
+}
+
+.ai-chat-form input:focus {
+  border-color: var(--primary-2);
+  box-shadow: 0 0 0 3px rgba(255, 64, 129, 0.15);
+}
+
+.ai-chat-form button {
+  padding: 10px 16px;
+}
+
+.ai-chat-note {
+  margin: 0;
+  padding: 8px 16px 12px;
+  font-size: 11px;
+  color: var(--muted);
+  background: #fff;
+  text-align: left;
+}
+
+@media (max-width: 480px) {
+  .ai-chat-toggle .ai-chat-label {
+    display: none;
+  }
+
+  .ai-chat-panel {
+    right: 12px;
+    left: 12px;
+    width: auto;
+    bottom: 76px;
+  }
+
+  .back-to-top {
+    right: 12px;
+  }
+}
+
+/* =========================
+   Media Query (Responsive)
+   ========================= */
+@media (max-width: 640px) {
+  .hero-inner {
+    flex-direction: column; 
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-inner {
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: rgba(50, 90, 170, 0.97);
+    padding: 10px;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 10px 8px;
+    display: block;
+  }
+
+  .cards {
+    grid-template-columns: 1fr; 
+    gap: 16px; 
+  }
+
+  .card {
+    padding: 16px; 
+  }
+
+  .card img {
+    height: 160px; 
+  }
+
+  /* Jadwal */
+    .table-wrap {
+    overflow-x: visible;
+    border: none;
+    border-radius: 0;
+  }
+
+  .schedule-table {
+    min-width: 100%;
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  /* Sembunyikan judul kolom asli */
+  .schedule-table thead {
+    display: none;
+  }
+
+  .schedule-table tr {
+    display: block;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding: 12px;
+  }
+
+  .schedule-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border: none;
+    font-size: 14px;
+    text-align: right;
+  }
+
+  /* Buat label di sebelah kiri */
+  .schedule-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    flex: 1;
+  }
+
+  /* produk */
+  .cards-produk {
+    grid-template-columns: 1fr;
+  } 
+
+/* Jadwal kerja Sampingan */
+.poin-kerja li {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .poin-kerja strong {
+    min-width: auto;
+  }
+}
+
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .cards-produk {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+
+/* Jadwal kerja Sampingan */
+  .poin-kerja strong {
+    min-width: 145px;
+  }
+}
